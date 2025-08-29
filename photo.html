@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ultimate Premium Photo Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(to right, #0f172a, #1e293b); }
+    .masonry { column-count: 4; column-gap: 1rem; }
+    .masonry-item { break-inside: avoid; margin-bottom: 1rem; position: relative; }
+    .download-btn {
+      position: absolute;
+      bottom: 10px; left: 10px;
+      background: rgba(0,0,0,0.6);
+      color: white; padding: 6px 12px;
+      border-radius: 8px; font-size: 14px;
+      opacity: 0; transition: 0.3s;
+    }
+    .masonry-item:hover .download-btn { opacity: 1; }
+    #lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; z-index:1000; }
+    #lightbox img { max-height:90%; max-width:90%; border-radius:12px; }
+  </style>
+</head>
+<body class="text-white">  <header class="p-6 text-center text-3xl font-bold tracking-wide">✨ Ultimate Premium Photo Gallery ✨</header>  <div id="gallery" class="masonry px-6"></div>  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="">
+  </div>  <script>
+    const gallery = document.getElementById("gallery");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    const staticImages = [
+      // Original pictures
+      "https://i.postimg.cc/W3Y7hPW2/Screenshot-20250829-154242.jpg",
+      "https://i.postimg.cc/Wznqhmb0/images-13.jpg",
+      "https://i.postimg.cc/JnKRXpZ7/images-12.jpg",
+      "https://i.postimg.cc/25DYXsx8/images-11.jpg",
+      "https://i.postimg.cc/k4jdGBPB/images-10.jpg",
+      "https://i.postimg.cc/3wBsfdRn/download-5.jpg",
+      "https://i.postimg.cc/DZ0MC6Rw/download-2.jpg",
+      "https://i.postimg.cc/RVL2ZW19/download-1.jpg",
+      "https://i.postimg.cc/y8Jhr585/images-9.jpg",
+      "https://i.postimg.cc/SRT8g7Fk/images-8.jpg",
+      "https://i.postimg.cc/3R9DwCwm/download.jpg",
+      "https://i.postimg.cc/pL8hjtT2/images-7.jpg",
+      "https://i.postimg.cc/RhNqVkyx/images-4.jpg",
+      // Extra premium girls / eye / mask stock images
+      "https://images.unsplash.com/photo-1603415526960-f1a6b7dcd108?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      "https://images.unsplash.com/photo-1603993097397-89b0f40d1efc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      "https://images.unsplash.com/photo-1614062632852-49990d4f70c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      "https://images.unsplash.com/photo-1591017407880-0a57c365f3f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      "https://images.unsplash.com/photo-1607746882042-944635dfe10e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      "https://images.unsplash.com/photo-1573496778867-c5e83979b620?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      "https://images.unsplash.com/photo-1614288101337-2b93f8653f62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      "https://images.unsplash.com/photo-1628157588553-9f2b71a5d516?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+      "https://images.unsplash.com/photo-1602524818980-6c30b295792d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
+    ];
+
+    staticImages.forEach(url => addImage(url));
+
+    function addImage(src, downloadUrl = src) {
+      const div = document.createElement("div");
+      div.className = "masonry-item";
+      div.innerHTML = `
+        <img src="${src}" class="rounded-xl shadow-lg hover:scale-105 transition duration-300 cursor-pointer w-full" onclick="openLightbox('${downloadUrl}')">
+        <a href="${downloadUrl}" download class="download-btn">Download</a>
+      `;
+      gallery.appendChild(div);
+    }
+
+    function openLightbox(url) {
+      lightboxImg.src = url;
+      lightbox.style.display = "flex";
+    }
+
+    // Lazy load for large gallery
+    let batchIndex = 0;
+    const batchSize = 12;
+    function loadNextBatch() {
+      const start = batchIndex * batchSize;
+      const end = start + batchSize;
+      const batch = staticImages.slice(start, end);
+      batch.forEach(url => addImage(url));
+      batchIndex++;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
+        loadNextBatch();
+      }
+    });
+  </script></body>
+</html>
